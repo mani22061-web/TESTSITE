@@ -1,0 +1,455 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  ArrowRight, 
+  Layers, 
+  Maximize2, 
+  Minimize, 
+  PenTool, 
+  Ruler, 
+  Box, 
+  Grid, 
+  MapPin, 
+  Users, 
+  Award, 
+  Globe, 
+  ChevronRight, 
+  Menu, 
+  X, 
+  Building,
+  Briefcase,
+  Compass
+} from 'lucide-react';
+// --- Components ---
+const Navigation = () =&gt; {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  useEffect(() =&gt; {
+    const handleScroll = () =&gt; setScrolled(window.scrollY &gt; 50);
+    window.addEventListener('scroll', handleScroll);
+    return () =&gt; window.removeEventListener('scroll', handleScroll);
+  }, []);
+  const navLinks = [
+    { name: 'Overview', href: '#overview' },
+    { name: 'Services', href: '#services' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Team', href: '#team' },
+    { name: 'Contact', href: '#contact' },
+  ];
+  return (
+    <nav classname="{`fixed" top-0="" w-full="" z-50="" transition-all="" duration-500="" ${scrolled="" ?="" 'bg-black="" 90="" backdrop-blur-md="" border-b="" border-white="" 10="" py-4'="" :="" 'bg-transparent="" py-6'}`}="">
+      <div classname="container mx-auto px-6 flex justify-between items-center">
+        <div classname="flex items-center gap-2">
+          <div classname="w-8 h-8 border-2 border-white flex items-center justify-center relative group">
+            <div classname="w-2 h-2 bg-[#FF6A00] absolute top-0 right-0 -mt-1 -mr-1 transition-all group-hover:scale-150"></div>
+            <span classname="text-white font-bold text-lg tracking-tighter">A</span>
+          </div>
+          <span classname="text-white font-bold text-xl tracking-widest hidden md:block">AXIS GROUP</span>
+        </div>
+        {/* Desktop Nav */}
+        <div classname="hidden md:flex items-center gap-12">
+          {navLinks.map((link) =&gt; (
+            <a key="{link.name}" href="{link.href}" classname="text-gray-400 text-sm uppercase tracking-widest hover:text-[#FF6A00] transition-colors relative group">
+              {link.name}
+              <span classname="absolute -bottom-2 left-0 w-0 h-[1px] bg-[#FF6A00] transition-all duration-300 group-hover:w-full"></span>
+            </a>
+          ))}
+          <button classname="border border-white/20 px-6 py-2 text-white text-sm uppercase tracking-widest hover:bg-[#FF6A00] hover:border-[#FF6A00] hover:text-black transition-all duration-300">
+            Inquire
+          </button>
+        </div>
+        {/* Mobile Toggle */}
+        <button onclick="{()" ==""> setMobileOpen(!mobileOpen)} className="md:hidden text-white"&gt;
+          {mobileOpen ? <x size="{24}"> : <menu size="{24}">}
+        </menu></x></button>
+      </div>
+      {/* Mobile Menu */}
+      {mobileOpen &amp;&amp; (
+        <div classname="absolute top-full left-0 w-full bg-black border-b border-white/10 p-8 flex flex-col gap-6 md:hidden">
+          {navLinks.map((link) =&gt; (
+            <a key="{link.name}" href="{link.href}" onclick="{()" ==""> setMobileOpen(false)}
+              className="text-white text-lg uppercase tracking-widest hover:text-[#FF6A00]"
+            &gt;
+              {link.name}
+            </a>
+          ))}
+        </div>
+      )}
+    </nav>
+  );
+};
+const Hero = () =&gt; {
+  return (
+    <header classname="relative h-screen w-full flex items-center justify-center overflow-hidden bg-[#050505]">
+      {/* Abstract Background Lines */}
+      <div classname="absolute inset-0 z-0 opacity-20">
+        <div classname="absolute top-0 left-1/4 w-[1px] h-full bg-gradient-to-b from-transparent via-gray-500 to-transparent"></div>
+        <div classname="absolute top-0 right-1/4 w-[1px] h-full bg-gradient-to-b from-transparent via-gray-500 to-transparent"></div>
+        <div classname="absolute top-1/3 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gray-500 to-transparent"></div>
+        <div classname="absolute bottom-1/3 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-gray-500 to-transparent"></div>
+      </div>
+      {/* Floating Geometric Elements */}
+      <div classname="absolute top-1/4 right-10 w-32 h-32 border border-white/10 rounded-full animate-pulse z-0"></div>
+      <div classname="absolute bottom-10 left-10 w-64 h-64 border border-[#FF6A00]/20 rounded-full blur-3xl z-0"></div>
+      <div classname="container mx-auto px-6 relative z-10 text-center">
+        <p classname="text-[#FF6A00] tracking-[0.3em] uppercase text-sm mb-6 animate-fade-in-up">Architecture &amp; Planning</p>
+        <h1 classname="text-6xl md:text-8xl lg:text-9xl font-bold text-white tracking-tighter mb-8 leading-none mix-blend-difference">
+          BEYOND <br>
+          <span classname="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-400 to-gray-600">STRUCTURES</span>
+        </h1>
+        <p classname="text-gray-400 max-w-xl mx-auto text-lg font-light mb-12 border-l-2 border-[#FF6A00] pl-6 text-left md:text-center md:border-l-0 md:pl-0">
+          Redefining skylines through precision, innovation, and sustainable luxury.
+        </p>
+        <div classname="flex flex-col md:flex-row gap-6 justify-center items-center">
+          <button classname="group relative px-8 py-4 bg-white text-black font-bold uppercase tracking-wider overflow-hidden">
+            <span classname="relative z-10 group-hover:text-white transition-colors duration-300">View Selected Works</span>
+            <div classname="absolute inset-0 bg-[#FF6A00] transform scale-x-0 origin-left group-hover:scale-x-100 transition-transform duration-300 ease-out"></div>
+          </button>
+          <div classname="flex items-center gap-3 text-white cursor-pointer hover:text-[#FF6A00] transition-colors">
+            <div classname="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center">
+              <chevronright size="{20}">
+            </chevronright></div>
+            <span classname="uppercase text-xs tracking-widest">Explore Studio</span>
+          </div>
+        </div>
+      </div>
+      {/* Scroll Indicator */}
+      <div classname="absolute bottom-12 left-1/2 transform -translate-x-1/2 flex flex-col items-center gap-2">
+        <div classname="w-[1px] h-16 bg-gradient-to-b from-[#FF6A00] to-transparent"></div>
+        <span classname="text-[10px] text-gray-500 uppercase tracking-widest">Scroll</span>
+      </div>
+    </header>
+  );
+};
+const SectionHeading = ({ sub, title, align = 'left' }) =&gt; (
+  <div classname="{`mb-16" ${align="==" 'center'="" ?="" 'text-center'="" :="" 'text-left'}`}="">
+    <div classname="{`flex" items-center="" gap-4="" mb-4="" ${align="==" 'center'="" ?="" 'justify-center'="" :="" 'justify-start'}`}="">
+      <span classname="h-[1px] w-8 bg-[#FF6A00]"></span>
+      <span classname="text-[#FF6A00] uppercase tracking-widest text-xs font-bold">{sub}</span>
+    </div>
+    <h2 classname="text-4xl md:text-5xl font-bold text-white tracking-tight">{title}</h2>
+  </div>
+);
+const Overview = () =&gt; {
+  return (
+    <section id="overview" classname="py-24 bg-[#0a0a0a] relative">
+      <div classname="container mx-auto px-6">
+        <div classname="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+          <div>
+            <sectionheading sub="Who We Are" title="Architecting the Future.">
+            <div classname="text-gray-400 text-lg leading-relaxed space-y-6 font-light">
+              <p>
+                <span classname="text-white font-semibold">AXIS GROUP</span> is an avant-garde architecture and planning firm dedicated to pushing the boundaries of spatial design. We don't just build; we curate experiences that blend functionality with artistic expression.
+              </p>
+              <p>
+                Our philosophy is rooted in "Minimalist Grandeur"—the belief that true luxury lies in the clarity of form, the purity of materials, and the orchestration of light.
+              </p>
+            </div>
+            <div classname="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                { icon: Layers, label: "Multi-disciplinary" },
+                { icon: Globe, label: "Global Reach" },
+                { icon: Award, label: "Award Winning" }
+              ].map((item, idx) =&gt; (
+                <div key="{idx}" classname="flex flex-col items-center p-6 border border-white/5 bg-white/[0.02] hover:border-[#FF6A00]/50 transition-colors">
+                  <item.icon classname="text-[#FF6A00] mb-4" size="{24}">
+                  <span classname="text-white text-sm uppercase tracking-wider">{item.label}</span>
+                </item.icon></div>
+              ))}
+            </div>
+          </sectionheading></div>
+          <div classname="relative">
+            <div classname="grid grid-cols-2 gap-4">
+              <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&amp;fit=crop&amp;q=80&amp;w=600&amp;h=800" alt="Architecture 1" classname="w-full h-80 object-cover grayscale hover:grayscale-0 transition-all duration-700">
+              <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&amp;fit=crop&amp;q=80&amp;w=600&amp;h=800" alt="Architecture 2" classname="w-full h-80 object-cover grayscale hover:grayscale-0 transition-all duration-700 translate-y-12">
+            </div>
+            {/* Orange Accent Frame */}
+            <div classname="absolute top-[-20px] left-[-20px] w-24 h-24 border-l-2 border-t-2 border-[#FF6A00] opacity-50"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+const VisionMission = () =&gt; {
+  const values = [
+    { title: "Precision", desc: "Exacting standards in every line." },
+    { title: "Innovation", desc: "Pioneering sustainable technologies." },
+    { title: "Integrity", desc: "Transparency in every interaction." },
+    { title: "Legacy", desc: "Building for generations to come." }
+  ];
+  return (
+    <section classname="py-24 bg-black text-white relative overflow-hidden">
+      <div classname="absolute top-0 right-0 w-1/3 h-full bg-[#FF6A00]/5 skew-x-12"></div>
+      <div classname="container mx-auto px-6 relative z-10">
+        <div classname="mb-20">
+          <h3 classname="text-[#FF6A00] tracking-widest uppercase mb-4">Our Vision</h3>
+          <p classname="text-4xl md:text-6xl font-bold leading-tight max-w-4xl">
+            TO BE THE <span classname="text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-600">GLOBAL CATALYST</span> FOR SUSTAINABLE URBAN EVOLUTION.
+          </p>
+        </div>
+        <div classname="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {values.map((val, idx) =&gt; (
+            <div key="{idx}" classname="group p-8 border border-white/10 bg-white/5 backdrop-blur-sm hover:bg-[#FF6A00] transition-colors duration-500 cursor-pointer">
+              <div classname="w-2 h-2 bg-[#FF6A00] group-hover:bg-white mb-6"></div>
+              <h4 classname="text-xl font-bold mb-2 group-hover:text-black">{val.title}</h4>
+              <p classname="text-gray-400 text-sm group-hover:text-black/80">{val.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+const Services = () =&gt; {
+  const services = [
+    { title: "Urban Design", icon: MapPin, desc: "Master planning for smarter cities." },
+    { title: "Architecture", icon: Building, desc: "Iconic structures that inspire." },
+    { title: "Interior Design", icon: Box, desc: "Curating soul within spaces." },
+    { title: "Landscape", icon: Layers, desc: "Harmonizing nature with concrete." },
+    { title: "Construction", icon: Ruler, desc: "Turning blueprints into reality." },
+    { title: "Supervision", icon: Users, desc: "Rigorous quality control." },
+    { title: "3D Visualization", icon: Maximize2, desc: "Photorealistic immersive previews." },
+  ];
+  return (
+    <section id="services" classname="py-24 bg-[#080808]">
+      <div classname="container mx-auto px-6">
+        <sectionheading sub="What We Do" title="Integrated Expertise.">
+        <div classname="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-1">
+          {services.map((service, idx) =&gt; (
+            <div key="{idx}" classname="group relative h-72 border border-white/5 bg-[#0c0c0c] p-8 flex flex-col justify-between overflow-hidden hover:z-10 transition-all duration-300">
+              {/* Background Image Fade */}
+              <div classname="absolute inset-0 bg-gradient-to-br from-[#FF6A00]/0 to-[#FF6A00]/0 group-hover:from-[#FF6A00]/10 group-hover:to-transparent transition-all duration-500"></div>
+              <div classname="relative z-10">
+                <service.icon classname="text-gray-500 group-hover:text-[#FF6A00] transition-colors mb-6" size="{32}">
+                <h3 classname="text-2xl font-light text-white mb-2">{service.title}</h3>
+                <p classname="text-gray-500 text-sm opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">
+                  {service.desc}
+                </p>
+              </service.icon></div>
+              <div classname="relative z-10 self-end opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <arrowright classname="text-[#FF6A00]">
+              </arrowright></div>
+              {/* Hover Border */}
+              <div classname="absolute inset-0 border border-transparent group-hover:border-[#FF6A00]/30 transition-colors pointer-events-none"></div>
+            </div>
+          ))}
+          {/* CTA Card */}
+          <div classname="h-72 bg-[#FF6A00] p-8 flex flex-col justify-center items-center text-center cursor-pointer hover:bg-white hover:text-black transition-colors duration-300">
+            <h3 classname="text-2xl font-bold uppercase tracking-wider mb-2">Custom Request?</h3>
+            <p classname="text-sm mb-6">Let's discuss your specific needs.</p>
+            <arrowright size="{24}">
+          </arrowright></div>
+        </div>
+      </sectionheading></div>
+    </section>
+  );
+};
+const Achievements = () =&gt; {
+  return (
+    <section classname="py-24 bg-black text-white relative">
+      <div classname="container mx-auto px-6">
+        <div classname="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 text-center md:text-left mb-24 border-b border-white/10 pb-12">
+          {[
+            { num: "150+", label: "Projects Delivered" },
+            { num: "12", label: "Global Awards" },
+            { num: "08", label: "Countries Served" },
+            { num: "25", label: "Years Experience" }
+          ].map((stat, idx) =&gt; (
+            <div key="{idx}" classname="flex flex-col">
+              <span classname="text-5xl md:text-6xl font-bold text-white mb-2 tracking-tighter">{stat.num}</span>
+              <span classname="text-[#FF6A00] text-sm uppercase tracking-widest">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+        <div classname="relative">
+           <h3 classname="text-2xl font-bold mb-12">Our Timeline</h3>
+           <div classname="absolute left-0 top-1/2 w-full h-[1px] bg-white/10 hidden md:block"></div>
+           <div classname="grid grid-cols-1 md:grid-cols-4 gap-8">
+             {[
+               { year: "2021", title: "Foundation", desc: "Established in Dubai." },
+               { year: "2022", title: "Expansion", desc: "Opened London office." },
+               { year: "2023", title: "Innovation", desc: "Launched Sustainable Tech division." },
+               { year: "2024", title: "Iconic Win", desc: "Awarded 'Skyline Project' of the year." }
+             ].map((milestone, idx) =&gt; (
+               <div key="{idx}" classname="relative pt-8 md:pt-16 pl-8 md:pl-0 border-l border-white/10 md:border-l-0">
+                 <div classname="absolute top-0 md:top-1/2 left-[-5px] md:left-1/2 w-2 h-2 bg-[#FF6A00] md:-translate-x-1/2 md:-translate-y-1/2"></div>
+                 <span classname="block text-4xl font-light text-gray-700 mb-2">{milestone.year}</span>
+                 <h4 classname="text-lg font-bold text-white uppercase">{milestone.title}</h4>
+                 <p classname="text-sm text-gray-500">{milestone.desc}</p>
+               </div>
+             ))}
+           </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+const Team = () =&gt; {
+  const leaders = [
+    { name: "Adrian Cross", role: "Principal Architect", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&amp;fit=crop&amp;q=80&amp;w=300&amp;h=300" },
+    { name: "Elena Vosk", role: "Head of Planning", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&amp;fit=crop&amp;q=80&amp;w=300&amp;h=300" },
+    { name: "Marcus Chen", role: "Design Director", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&amp;fit=crop&amp;q=80&amp;w=300&amp;h=300" }
+  ];
+  return (
+    <section id="team" classname="py-24 bg-[#0a0a0a]">
+      <div classname="container mx-auto px-6">
+        <sectionheading sub="Leadership" title="The Minds Behind Axis.">
+        <div classname="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {leaders.map((leader, idx) =&gt; (
+            <div key="{idx}" classname="group relative">
+              <div classname="relative overflow-hidden mb-6 aspect-[3/4]">
+                <div classname="absolute inset-0 border-[1px] border-transparent group-hover:border-[#FF6A00] transition-colors z-20 pointer-events-none m-2"></div>
+                <img src="{leader.img}" alt="{leader.name}" classname="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-105">
+              </div>
+              <h4 classname="text-2xl text-white font-medium">{leader.name}</h4>
+              <p classname="text-[#FF6A00] text-sm uppercase tracking-wider">{leader.role}</p>
+            </div>
+          ))}
+        </div>
+      </sectionheading></div>
+    </section>
+  );
+};
+const Projects = () =&gt; {
+  const categories = ["Master Planning", "Residential", "Commercial", "Interior", "Landscape"];
+  return (
+    <section id="projects" classname="py-24 bg-[#050505] overflow-hidden">
+      <div classname="container mx-auto px-6">
+        <div classname="flex flex-col md:flex-row justify-between items-end mb-12">
+          <sectionheading sub="Portfolio" title="Selected Works.">
+          <div classname="hidden md:flex gap-6 mb-16 text-sm text-gray-500 uppercase tracking-wider">
+            {categories.map((cat, idx) =&gt; (
+              <span key="{idx}" classname="{`cursor-pointer" hover:text-[#ff6a00]="" transition-colors="" ${idx="==" 0="" ?="" 'text-white="" border-b="" border-[#ff6a00]'="" :="" ''}`}="">
+                {cat}
+              </span>
+            ))}
+          </div>
+        </sectionheading></div>
+        <div classname="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {/* Project 1 */}
+          <div classname="group cursor-pointer">
+            <div classname="relative overflow-hidden mb-4 h-[500px]">
+              <img src="https://images.unsplash.com/photo-1577495508048-b635879837f1?auto=format&amp;fit=crop&amp;q=80&amp;w=1200" alt="Project 1" classname="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-110">
+              <div classname="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+            </div>
+            <div classname="flex justify-between items-center border-t border-white/10 pt-4">
+              <div>
+                <h4 classname="text-2xl text-white font-bold">The Obsidian Tower</h4>
+                <p classname="text-gray-500 text-sm">Dubai, UAE • Commercial</p>
+              </div>
+              <arrowright classname="text-[#FF6A00] opacity-0 group-hover:opacity-100 transform -translate-x-4 group-hover:translate-x-0 transition-all duration-300">
+            </arrowright></div>
+          </div>
+           {/* Project 2 */}
+           <div classname="group cursor-pointer mt-0 md:mt-24">
+            <div classname="relative overflow-hidden mb-4 h-[500px]">
+              <img src="https://images.unsplash.com/photo-1600607686527-6fb886090705?auto=format&amp;fit=crop&amp;q=80&amp;w=1200" alt="Project 2" classname="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700 transform group-hover:scale-110">
+            </div>
+            <div classname="flex justify-between items-center border-t border-white/10 pt-4">
+              <div>
+                <h4 classname="text-2xl text-white font-bold">Azure Villa</h4>
+                <p classname="text-gray-500 text-sm">Nice, France • Residential</p>
+              </div>
+              <arrowright classname="text-[#FF6A00] opacity-0 group-hover:opacity-100 transform -translate-x-4 group-hover:translate-x-0 transition-all duration-300">
+            </arrowright></div>
+          </div>
+        </div>
+        <div classname="mt-12 text-center">
+            <button classname="border-b border-white pb-1 text-white uppercase tracking-widest hover:text-[#FF6A00] hover:border-[#FF6A00] transition-all">View All Projects</button>
+        </div>
+      </div>
+    </section>
+  );
+};
+const Clients = () =&gt; {
+  return (
+    <section classname="py-20 bg-white border-t border-black/10">
+      <div classname="container mx-auto px-6">
+        <p classname="text-center text-gray-400 text-sm uppercase tracking-widest mb-12">Trusted by Industry Leaders</p>
+        <div classname="grid grid-cols-2 md:grid-cols-5 gap-8 items-center opacity-60">
+           {/* Placeholder for Logos - using font icons for demo */}
+           {[1, 2, 3, 4, 5].map((i) =&gt; (
+             <div key="{i}" classname="flex justify-center items-center h-20 grayscale hover:grayscale-0 hover:opacity-100 cursor-pointer transition-all">
+                <div classname="text-2xl font-bold font-serif italic text-black hover:text-[#FF6A00]">
+                  Client {i}
+                </div>
+             </div>
+           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+const Contact = () =&gt; {
+  return (
+    <footer id="contact" classname="bg-black text-white pt-24 pb-12 border-t border-white/10">
+      <div classname="container mx-auto px-6">
+        <div classname="grid grid-cols-1 md:grid-cols-2 gap-16 mb-24">
+          <div>
+            <h2 classname="text-6xl md:text-7xl font-bold mb-8 tracking-tighter">
+              READY TO <br> <span classname="text-[#FF6A00]">BUILD?</span>
+            </h2>
+            <p classname="text-gray-400 text-lg mb-8 max-w-md">
+              Start your next landmark project with Axis Group. We are currently accepting commissions for 2025.
+            </p>
+            <button classname="bg-[#FF6A00] text-white px-10 py-4 font-bold uppercase tracking-widest hover:bg-white hover:text-black transition-colors duration-300">
+              Start Your Project
+            </button>
+          </div>
+          <div classname="grid grid-cols-1 sm:grid-cols-2 gap-8">
+            <div classname="p-6 border border-white/10 hover:border-[#FF6A00] transition-colors">
+              <mappin classname="text-[#FF6A00] mb-4">
+              <h4 classname="font-bold mb-2">Headquarters</h4>
+              <p classname="text-gray-400 text-sm">
+                1200 Architectural Blvd,<br>
+                Design District, NY 10012
+              </p>
+            </mappin></div>
+            <div classname="p-6 border border-white/10 hover:border-[#FF6A00] transition-colors">
+              <briefcase classname="text-[#FF6A00] mb-4">
+              <h4 classname="font-bold mb-2">Contact</h4>
+              <p classname="text-gray-400 text-sm">
+                hello@axisgroup.com<br>
+                +1 (555) 000-1234
+              </p>
+            </briefcase></div>
+            {/* Map Mockup */}
+            <div classname="col-span-1 sm:col-span-2 h-48 bg-[#111] border border-white/10 relative overflow-hidden group">
+               <div classname="absolute inset-0 opacity-20 bg-[url('https://upload.wikimedia.org/wikipedia/commons/e/ec/World_map_blank_without_borders.svg')] bg-cover bg-center"></div>
+               <div classname="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+                 <div classname="w-3 h-3 bg-[#FF6A00] rounded-full animate-ping absolute"></div>
+                 <div classname="w-3 h-3 bg-[#FF6A00] rounded-full relative"></div>
+               </div>
+            </div>
+          </div>
+        </div>
+        <div classname="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs text-gray-500 tracking-widest uppercase">
+          <p>© 2025 AXIS GROUP. All Rights Reserved.</p>
+          <div classname="flex gap-6 mt-4 md:mt-0">
+            <a href="#" classname="hover:text-white">LinkedIn</a>
+            <a href="#" classname="hover:text-white">Instagram</a>
+            <a href="#" classname="hover:text-white">Behance</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+const App = () =&gt; {
+  return (
+    <div classname="bg-[#0a0a0a] min-h-screen text-white font-sans selection:bg-[#FF6A00] selection:text-white">
+      <navigation>
+      <hero>
+      <overview>
+      <visionmission>
+      <services>
+      <achievements>
+      <team>
+      <projects>
+      <clients>
+      <contact>
+      {/* Global CSS enhancements */}
+    </contact></clients></projects></team></achievements></services></visionmission></overview></hero></navigation></div>
+  );
+};
+export default App;
